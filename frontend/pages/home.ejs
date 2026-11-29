@@ -1,0 +1,141 @@
+
+<%- include("../parts/header", { title: "Home | DummyJSON Clone" }) %>
+<%- include("../parts/navbar") %>
+
+<main>
+    <section class="home-hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="tag">YOUR DEVELOPER TOOLKIT</span>
+                <h1>Build. Test. <span>Explore APIs.</span></h1>
+                <p>
+                    A free REST API platform for developers.
+                    Practice requests, explore sample data and build
+                    amazing applications.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/docs" class="btn primary">Explore Documentation →</a>
+                    <a href="/about" class="btn secondary">About Project</a>
+                </div>
+
+                <div class="hero-note">
+                    <span>✓</span> Simple API &nbsp;
+                    <span>✓</span> Free to use &nbsp;
+                    <span>✓</span> Developer friendly
+                </div>
+            </div>
+
+            <div class="hero-code">
+                <div class="code-top">
+                    <span></span><span></span><span></span>
+                    <small>api-request.js</small>
+                </div>
+                <pre><code><span class="code-purple">fetch</span>(
+  <span class="code-green">"/api/products"</span>
+)
+.then(response =>
+  response.json()
+)
+.then(data => {
+  console.log(data);
+});</code></pre>
+                <div class="code-success">✓ API response received</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-card">
+                <h2>04</h2>
+                <p>API Resources</p>
+            </div>
+            <div class="stat-card">
+                <h2>120+</h2>
+                <p>Sample Records</p>
+            </div>
+            <div class="stat-card">
+                <h2>10+</h2>
+                <p>API Endpoints</p>
+            </div>
+            <div class="stat-card">
+                <h2>05</h2>
+                <p>HTTP Methods</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="tag">API RESOURCES</span>
+                <h2>Explore Our Resources</h2>
+                <p>Choose an API resource and start building your application.</p>
+            </div>
+
+            <div class="resource-grid">
+                <a href="/docs#posts" class="resource-card">
+                    <div class="resource-icon">📝</div>
+                    <h3>Posts API</h3>
+                    <p>Retrieve posts, descriptions and user content.</p>
+                    <span>Explore endpoint →</span>
+                </a>
+
+                <a href="/docs#products" class="resource-card">
+                    <div class="resource-icon">🛍️</div>
+                    <h3>Products API</h3>
+                    <p>Explore products and perform CRUD operations.</p>
+                    <span>Explore endpoint →</span>
+                </a>
+
+                <a href="/docs#users" class="resource-card">
+                    <div class="resource-icon">👥</div>
+                    <h3>Users API</h3>
+                    <p>Access sample user profiles and information.</p>
+                    <span>Explore endpoint →</span>
+                </a>
+
+                <a href="/docs#recipes" class="resource-card">
+                    <div class="resource-icon">🍲</div>
+                    <h3>Recipes API</h3>
+                    <p>Discover recipes and cooking information.</p>
+                    <span>Explore endpoint →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-quick">
+        <div class="container quick-grid">
+            <div>
+                <span class="tag">QUICK START</span>
+                <h2>Start making API requests</h2>
+                <p>
+                    Use JavaScript Fetch to connect your application
+                    with our REST API.
+                </p>
+                <a href="/docs" class="btn primary">Read Documentation →</a>
+            </div>
+
+            <pre><code><span class="code-purple">fetch</span>(
+  <span class="code-green">"http://localhost:3000/api/posts"</span>
+)
+.then(res => res.json())
+.then(data => {
+  console.log(data);
+})
+.catch(error => console.error(error));</code></pre>
+        </div>
+    </section>
+
+    <section class="home-cta">
+        <div class="container">
+            <h2>Ready to explore the API?</h2>
+            <p>Start with our documentation and make your first request.</p>
+            <a href="/docs" class="btn primary">Get Started →</a>
+        </div>
+    </section>
+</main>
+
+<%- include("../parts/footer") %>

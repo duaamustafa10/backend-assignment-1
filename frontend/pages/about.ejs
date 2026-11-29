@@ -1,0 +1,119 @@
+
+<%- include("../parts/header", { title: "About | DummyJSON Clone" }) %>
+<%- include("../parts/navbar") %>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <span class="tag">ABOUT THE PROJECT</span>
+            <h1>Making API Development Simple</h1>
+            <p>
+                A full-stack REST API project designed to help
+                developers learn, test and explore API integration.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container about-content">
+            <div class="about-intro">
+                <span class="tag">OUR PURPOSE</span>
+                <h2>What is DummyJSON Clone?</h2>
+                <p>
+                    DummyJSON Clone is a practice REST API platform
+                    that provides sample data for posts, products,
+                    users and recipes. Developers can retrieve data,
+                    explore endpoints and perform product CRUD operations.
+                </p>
+            </div>
+
+            <div class="about-block">
+                <h2>Project Features</h2>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <span>01</span>
+                        <h3>REST API Endpoints</h3>
+                        <p>Multiple endpoints for different data resources.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span>02</span>
+                        <h3>Pagination</h3>
+                        <p>Control results using limit and skip parameters.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span>03</span>
+                        <h3>CRUD Operations</h3>
+                        <p>Create, read, update and delete products.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span>04</span>
+                        <h3>API Documentation</h3>
+                        <p>Explore endpoints with code examples and live output.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-block">
+                <h2>Technology Stack</h2>
+                <p>Technologies used to build this project:</p>
+
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>Node.js</h3>
+                        <p>JavaScript runtime</p>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>Express.js</h3>
+                        <p>Backend framework</p>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>MongoDB</h3>
+                        <p>Database</p>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>EJS</h3>
+                        <p>Template engine</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-block">
+                <h2>Project Architecture</h2>
+                <pre><code>Frontend
+  ├── EJS Pages
+  ├── Shared Partials
+  └── CSS
+
+Backend
+  ├── Express Server
+  ├── API Routes
+  └── MongoDB Connection
+
+Database
+  ├── Posts
+  ├── Products
+  ├── Users
+  └── Recipes</code></pre>
+            </div>
+
+            <div class="about-block developer-card">
+                <span class="tag">DEVELOPER</span>
+                <h2>Built as a Full-Stack Assignment</h2>
+                <p>
+                    This project demonstrates backend API development,
+                    MongoDB database integration, server-rendered EJS pages
+                    and API documentation.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include("../parts/footer") %>

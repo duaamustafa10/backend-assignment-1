@@ -1,0 +1,307 @@
+
+<%- include("../parts/header", { title: "API Documentation | DummyJSON Clone" }) %>
+<%- include("../parts/navbar") %>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <span class="tag">DEVELOPER RESOURCES</span>
+            <h1>API Documentation</h1>
+            <p>Everything you need to integrate and explore our REST API.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container docs-layout">
+
+            <aside class="docs-sidebar">
+                <h3>Getting Started</h3>
+                <a href="#intro">Introduction</a>
+                <a href="#pagination">Pagination</a>
+                <h3>API Resources</h3>
+                <a href="#posts">Posts</a>
+                <a href="#products">Products</a>
+                <a href="#users">Users</a>
+                <a href="#recipes">Recipes</a>
+            </aside>
+
+            <div class="docs-main">
+
+                <section id="intro">
+                    <span class="tag">OVERVIEW</span>
+                    <h2>Introduction</h2>
+                    <p>
+                        DummyJSON Clone provides a REST API for developers
+                        to practice HTTP requests and database operations.
+                    </p>
+
+                    <h3>Base URL</h3>
+                    <pre><code>http://localhost:3000/api</code></pre>
+
+                    <h3>Available Resources</h3>
+                    <ul>
+                        <li>Posts - /api/posts</li>
+                        <li>Products - /api/products</li>
+                        <li>Users - /api/users</li>
+                        <li>Recipes - /api/recipes</li>
+                    </ul>
+                </section>
+
+                <section id="pagination">
+                    <h2>Pagination</h2>
+                    <p>List endpoints support these query parameters:</p>
+
+                    <table>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Description</th>
+                            <th>Default</th>
+                        </tr>
+                        <tr>
+                            <td>limit</td>
+                            <td>Number of records to return (maximum 100)</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>skip</td>
+                            <td>Number of records to skip</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+
+                    <h3>Example</h3>
+                    <pre><code>GET /api/posts?limit=5&skip=0</code></pre>
+
+                    <p>List responses include:</p>
+                    <pre><code>{
+  "posts": [],
+  "total": 30,
+  "skip": 0,
+  "limit": 5
+}</code></pre>
+                </section>
+
+                <!-- POSTS -->
+                <section id="posts">
+                    <h2>Posts API</h2>
+                    <p>Retrieve posts from the database.</p>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/posts</code>
+                        <p>Get all posts with pagination.</p>
+
+                        <pre><code>fetch("/api/posts?limit=10&skip=0")
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+                        <button class="output-btn" onclick="showOutput('/api/posts', 'posts-output', this)">Show Output</button>
+                        <pre id="posts-output" class="output" hidden></pre>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/posts/:id</code>
+                        <p>Get a single post using its ID.</p>
+
+                        <pre><code>fetch("/api/posts/1")
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+                        <button class="output-btn" onclick="showOutput('/api/posts/1', 'post-one-output', this)">Show Output</button>
+                        <pre id="post-one-output" class="output" hidden></pre>
+                    </div>
+                </section>
+
+                <!-- PRODUCTS -->
+                <section id="products">
+                    <h2>Products API</h2>
+                    <p>Retrieve and manage products in the database.</p>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/products</code>
+                        <p>Get all products with pagination.</p>
+                        <pre><code>fetch("/api/products?limit=10&skip=0")
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+                        <button class="output-btn" onclick="showOutput('/api/products', 'products-output', this)">Show Output</button>
+                        <pre id="products-output" class="output" hidden></pre>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/products/:id</code>
+                        <p>Get one product by ID.</p>
+                        <pre><code>fetch("/api/products/1")
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+                        <button class="output-btn" onclick="showOutput('/api/products/1', 'product-one-output', this)">Show Output</button>
+                        <pre id="product-one-output" class="output" hidden></pre>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/products</code>
+                        <p>Create a new product.</p>
+                        <pre><code>fetch("/api/products", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    title: "New Product",
+    price: 49.99,
+    description: "Sample product",
+    category: "beauty",
+    thumbnail: "https://example.com/image.jpg"
+  })
+})
+.then(res => res.json())
+.then(data => console.log(data));</code></pre>
+                        <p>Required fields: title and price.</p>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <code>/api/products/:id</code>
+                        <p>Update all supported product fields.</p>
+                        <pre><code>fetch("/api/products/1", {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    title: "Updated Product",
+    description: "Updated description",
+    price: 59.99,
+    category: "beauty",
+    thumbnail: "https://example.com/image.jpg"
+  })
+})
+.then(res => res.json())
+.then(data => console.log(data));</code></pre>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method patch">PATCH</span>
+                        <code>/api/products/:id</code>
+                        <p>Update selected product fields only.</p>
+                        <pre><code>fetch("/api/products/1", {
+  method: "PATCH",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    price: 79.99
+  })
+})
+.then(res => res.json())
+.then(data => console.log(data));</code></pre>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <code>/api/products/:id</code>
+                        <p>Delete a product using its ID.</p>
+                        <pre><code>fetch("/api/products/1", {
+  method: "DELETE"
+})
+.then(res => res.json())
+.then(data => console.log(data));</code></pre>
+                    </div>
+                </section>
+
+                <!-- USERS -->
+                <section id="users">
+                    <h2>Users API</h2>
+                    <p>Retrieve user information from the database.</p>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/users</code>
+                        <p>Get all users with pagination.</p>
+                        <pre><code>fetch("/api/users?limit=10&skip=0")
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+                        <button class="output-btn" onclick="showOutput('/api/users', 'users-output', this)">Show Output</button>
+                        <pre id="users-output" class="output" hidden></pre>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/users/:id</code>
+                        <p>Get a single user by ID.</p>
+                        <pre><code>fetch("/api/users/1")
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+                        <button class="output-btn" onclick="showOutput('/api/users/1', 'user-one-output', this)">Show Output</button>
+                        <pre id="user-one-output" class="output" hidden></pre>
+                    </div>
+                </section>
+
+                <!-- RECIPES -->
+                <section id="recipes">
+                    <h2>Recipes API</h2>
+                    <p>Retrieve recipes and cooking information.</p>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/recipes</code>
+                        <p>Get all recipes with pagination.</p>
+                        <pre><code>fetch("/api/recipes?limit=10&skip=0")
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+                        <button class="output-btn" onclick="showOutput('/api/recipes', 'recipes-output', this)">Show Output</button>
+                        <pre id="recipes-output" class="output" hidden></pre>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/recipes/:id</code>
+                        <p>Get one recipe by ID.</p>
+                        <pre><code>fetch("/api/recipes/1")
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+                        <button class="output-btn" onclick="showOutput('/api/recipes/1', 'recipe-one-output', this)">Show Output</button>
+                        <pre id="recipe-one-output" class="output" hidden></pre>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Response Status Codes</h2>
+                    <table>
+                        <tr><th>Status</th><th>Meaning</th></tr>
+                        <tr><td>200</td><td>Request successful</td></tr>
+                        <tr><td>201</td><td>Resource created successfully</td></tr>
+                        <tr><td>400</td><td>Invalid request or ID</td></tr>
+                        <tr><td>404</td><td>Resource not found</td></tr>
+                        <tr><td>500</td><td>Internal server error</td></tr>
+                    </table>
+                </section>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    async function showOutput(url, elementId, button) {
+        const output = document.getElementById(elementId);
+
+        if (!output.hidden) {
+            output.hidden = true;
+            button.textContent = "Show Output";
+            return;
+        }
+
+        output.hidden = false;
+        output.textContent = "Loading...";
+        button.textContent = "Hide Output";
+
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+
+            output.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+            output.textContent = "Error loading API data.";
+        }
+    }
+</script>
+
+<%- include("../parts/footer") %>

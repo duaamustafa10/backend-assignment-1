@@ -19,29 +19,28 @@ const PORT = process.env.PORT || 3000;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// EJS configuration
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "../frontend/pages"));
 
-// Static files
-app.use(express.static(path.join(__dirname, "../frontend")));
-
-// Middleware
+app.use(express.static(path.join(__dirname, "../public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Connect to MongoDB before handling requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database error:", error.message);
+    res.status(500).json({ message: "Database connection failed" });
+  }
+});
+
 // Website pages
-app.get("/", (req, res) => {
-  res.render("home");
-});
-
-app.get("/about", (req, res) => {
-  res.render("about");
-});
-
-app.get("/docs", (req, res) => {
-  res.render("docs");
-});
+app.get("/", (req, res) => res.render("home"));
+app.get("/about", (req, res) => res.render("about"));
+app.get("/docs", (req, res) => res.render("docs"));
 
 // API routes
 app.use("/api/posts", postRoutes);
@@ -49,17 +48,11 @@ app.use("/api/products", productRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/recipes", recipeRoutes);
 
-// Start server
-const startServer = async () => {
-  try {
-    await connectDB();
+// Local development only
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+}
 
-    app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server failed to start:", error.message);
-  }
-};
-
-startServer();
+export default app;

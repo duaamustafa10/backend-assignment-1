@@ -2,7 +2,7 @@
   "name": "backend-assignment-1",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+ "main": "server.js",
 "scripts": {
   "dev": "nodemon backend/server.js",
   "start": "node backend/server.js",
